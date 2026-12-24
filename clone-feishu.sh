@@ -28,7 +28,8 @@ HUE="${3:-2.4}"                          # icon hue rotation in radians (~137 de
 # MUST be equal length (byte patch keeps every offset intact).
 OLDDIR="${OLDDIR:-LarkShell}"            # original data-dir name (9 bytes)
 NEWDIR="${NEWDIR:-LarkClone}"            # clone data-dir name  (9 bytes, MUST match length)
-DST="/Applications/${NAME}.app"
+DSTDIR="${DSTDIR:-/Applications}"        # where the clone .app goes
+DST="${DSTDIR}/${NAME}.app"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 [ ${#OLDDIR} -eq ${#NEWDIR} ] || { echo "FATAL: dir names must be equal length"; exit 1; }
